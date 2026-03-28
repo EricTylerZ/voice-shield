@@ -1,0 +1,15 @@
+{
+  "creature_type": "substrate",
+  "label": "Infrastructure (Voice Transcription)",
+  "icon": "\ud83c\udf99\ufe0f",
+  "stewardship_score": 5,
+  "sabbath": {
+    "enforced": false,
+    "note": "Infrastructure service"
+  },
+  "wild_things": ["Supabase", "Vosk"],
+  "data_outputs": {
+    "transcripts": "Writes to Community Shield Supabase voice_feedback.metadata.transcript"
+  },
+  "dominion_notes": "Server-side voice transcription engine. Vosk handles batch file transcription and will handle real-time WebSocket streaming from the same engine. Community Shield is the first consumer: voice feedback recordings from all tenant sites get transcribed here. Future: real-time streaming for safety monitoring."
+}
