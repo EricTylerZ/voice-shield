@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player Demo — Modern Psalmists</title>
+</head>
+<body style="font-family:system-ui;max-width:600px;margin:40px auto;padding:0 20px;color:#333">
+  <h1>Modern Psalmists Player</h1>
+  <p>The floating player in the bottom-right is loaded by a single <code>&lt;script&gt;</code> tag.</p>
+
+  <h2>Setup (2 steps)</h2>
+  <ol>
+    <li>
+      <strong>Get Google Drive file IDs:</strong> For each song, right-click in Drive →
+      "Get link" → extract the ID from the URL:<br>
+      <code>https://drive.google.com/file/d/<strong>THIS_PART</strong>/view</code>
+    </li>
+    <li>
+      <strong>Add one script tag</strong> to any page:
+      <pre style="background:#f4f4f4;padding:12px;border-radius:8px;overflow-x:auto">&lt;script
+  src="music-player.js"
+  data-playlist='[
+    {"title":"Psalm 23","src":"https://drive.google.com/uc?export=download&amp;id=YOUR_FILE_ID"},
+    {"title":"Psalm 91","src":"https://drive.google.com/uc?export=download&amp;id=YOUR_FILE_ID_2"}
+  ]'&gt;
+&lt;/script&gt;</pre>
+    </li>
+  </ol>
+
+  <h2>Alternative: External playlist file</h2>
+  <pre style="background:#f4f4f4;padding:12px;border-radius:8px;overflow-x:auto">&lt;script src="music-player.js" data-playlist-url="/playlist.json"&gt;&lt;/script&gt;</pre>
+  <p>Where <code>playlist.json</code> looks like:</p>
+  <pre style="background:#f4f4f4;padding:12px;border-radius:8px;overflow-x:auto">[
+  {"title": "Psalm 23", "src": "https://drive.google.com/uc?export=download&id=FILE_ID"},
+  {"title": "Psalm 91", "src": "https://drive.google.com/uc?export=download&id=FILE_ID2"}
+]</pre>
+
+  <h2>JavaScript API</h2>
+  <pre style="background:#f4f4f4;padding:12px;border-radius:8px;overflow-x:auto">MusicPlayer.play()   // toggle play/pause
+MusicPlayer.next()   // next track
+MusicPlayer.prev()   // previous track
+MusicPlayer.load([   // swap playlist at runtime
+  {title: "New Song", src: "url"}
+])</pre>
+
+  <!-- This is all it takes — one script tag -->
+  <script
+    src="music-player.js"
+    data-playlist='[
+      {"title":"Sample Track 1","src":"https://drive.google.com/uc?export=download&id=REPLACE_WITH_FILE_ID"},
+      {"title":"Sample Track 2","src":"https://drive.google.com/uc?export=download&id=REPLACE_WITH_FILE_ID_2"}
+    ]'>
+  </script>
+</body>
+</html>
