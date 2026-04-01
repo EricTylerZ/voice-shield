@@ -18,6 +18,9 @@ Server-side voice transcription engine. Batch processing today, real-time stream
 
 ## Key Files
 - `transcribe.py` — batch transcription script for Community Shield voice feedback
+- `dj_session.py` — DJ session processor (voice notes + music analysis)
+- `dj_events.json` — DJ event config (venues, schedules, guidelines)
+- `sessions/` — session log JSON files (gitignored, personal data)
 - `models/` — Vosk model directory (gitignored, auto-downloaded on first run)
 - `.env` — Supabase credentials (gitignored)
 - `venv/` — Python virtual environment (gitignored)
@@ -39,7 +42,7 @@ python3 transcribe.py --id <uuid>
 
 ## Prerequisites
 - `sudo apt install -y ffmpeg`
-- Python venv with: `pip install vosk supabase python-dotenv`
+- Python venv with: `pip install vosk supabase python-dotenv librosa numpy`
 - First run downloads ~40MB Vosk English model (one-time)
 
 ## Cross-Product Integration
@@ -47,6 +50,27 @@ Community Shield calls Voice Shield as an ecosystem service. The voice_feedback 
 - Community Shield writes: audio file to storage, metadata row to voice_feedback table
 - Voice Shield reads: audio from storage, transcribes, writes transcript to metadata.transcript
 - Dashboard reads: transcript displayed below audio player
+
+## DJ Session Workflow
+Personal voice note transcription and music analysis for DJ events. All local, no Supabase required.
+
+- `dj_events.json` — event config (venues, schedules, performance guidelines)
+- `dj_session.py` — two modes: `voice` (transcribe notes) and `analyze` (extract BPM, key, energy)
+- `sessions/` — structured JSON session logs with `llm_prompt_context` for music generation
+
+### Usage
+```bash
+# Transcribe a voice note from an event
+python3 dj_session.py voice recording.m4a \
+  --event denver-open-deck \
+  --tags house,transitions \
+  --energy 8 --mood hype
+
+# Analyze a recorded set for tempo, key, energy
+python3 dj_session.py analyze set.mp3 \
+  --event denver-open-deck \
+  --tags techno,deep-house
+```
 
 ## Future Roadmap
 1. **Real-time WebSocket streaming** — Vosk server mode for live audio transcription

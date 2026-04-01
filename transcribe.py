@@ -27,19 +27,28 @@ from model_manager import get_model_path, get_active_model_id, verify_model
 
 load_dotenv()
 
-SUPABASE_URL = os.environ["SUPABASE_URL"]
-SUPABASE_KEY = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
 SAMPLE_RATE = 16000
+
+MIME_TO_EXT = {
+    "audio/webm": ".webm",
+    "audio/mp4": ".m4a",
+    "audio/x-m4a": ".m4a",
+    "audio/mpeg": ".mp3",
+    "audio/ogg": ".ogg",
+    "audio/wav": ".wav",
+}
 
 
 def get_supabase():
     from supabase import create_client
-    return create_client(SUPABASE_URL, SUPABASE_KEY)
+    url = os.environ["SUPABASE_URL"]
+    key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+    return create_client(url, key)
 
 
 def convert_to_wav(audio_bytes, mime_type):
     """Convert audio bytes to 16kHz mono WAV using ffmpeg."""
-    suffix = ".webm" if "webm" in (mime_type or "") else ".m4a"
+    suffix = MIME_TO_EXT.get(mime_type, ".m4a")
     with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as src:
         src.write(audio_bytes)
         src_path = src.name

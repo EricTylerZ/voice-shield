@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "id": "denver-open-deck",
+      "name": "Denver Open Deck Night",
+      "venue": "TBD",
+      "city": "Denver",
+      "state": "CO",
+      "schedule": {
+        "recurrence": "1st and 3rd Thursday",
+        "time_start": "19:00",
+        "time_end": "22:00",
+        "timezone": "America/Denver"
+      },
+      "guidelines": {
+        "format": "first-come-first-on-deck",
+        "equipment_provided": ["DJM mixer", "CDJs"],
+        "media_format": "RekordBox USB",
+        "slot_duration_minutes": 30,
+        "genres": "all"
+      },
+      "notes": "Bring RekordBox-formatted USB. Arrive early for deck time."
+    }
+  ]
+}
