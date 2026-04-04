@@ -18,7 +18,12 @@ Server-side voice transcription engine. Batch processing today, real-time stream
 
 ## Key Files
 - `transcribe.py` — batch transcription script for Community Shield voice feedback
+- `audio_tools.py` — CLI for managing voice feedback audio (list, download, play, stats, waveform, export)
+- `frequency_recorder.py` — real-time audio recording with live frequency analysis
+- `model_manager.py` — Vosk model download, verification, and activation
 - `models/` — Vosk model directory (gitignored, auto-downloaded on first run)
+- `transcript_router.py` — post-transcription categorization and routing to ecosystem projects
+- `compliance/requirements.py` — compliance requirements (tracked by compliance-inspector)
 - `.env` — Supabase credentials (gitignored)
 - `venv/` — Python virtual environment (gitignored)
 
@@ -35,11 +40,27 @@ python3 transcribe.py --all
 
 # Process a single entry
 python3 transcribe.py --id <uuid>
+
+# Audio tools
+python3 audio_tools.py list                  # List voice feedback entries
+python3 audio_tools.py stats                 # Transcription statistics
+python3 audio_tools.py info <uuid>           # Full detail on one entry
+python3 audio_tools.py download <uuid>       # Download audio file
+python3 audio_tools.py play <uuid>           # Play audio via ffplay
+python3 audio_tools.py waveform <uuid>       # ASCII waveform
+python3 audio_tools.py export                # Export all transcripts to JSON
+python3 audio_tools.py analyze <file>        # Analyze local audio file
+
+# Real-time frequency recording
+python3 frequency_recorder.py record         # Record with live frequency display
+python3 frequency_recorder.py record -o out.wav -d 30  # Record 30s to file
+python3 frequency_recorder.py analyze out.wav          # Analyze saved recording
+python3 frequency_recorder.py monitor        # Monitor mic frequencies (no save)
 ```
 
 ## Prerequisites
 - `sudo apt install -y ffmpeg`
-- Python venv with: `pip install vosk supabase python-dotenv`
+- Python venv with: `pip install vosk supabase python-dotenv numpy sounddevice`
 - First run downloads ~40MB Vosk English model (one-time)
 
 ## Cross-Product Integration
@@ -47,6 +68,12 @@ Community Shield calls Voice Shield as an ecosystem service. The voice_feedback 
 - Community Shield writes: audio file to storage, metadata row to voice_feedback table
 - Voice Shield reads: audio from storage, transcribes, writes transcript to metadata.transcript
 - Dashboard reads: transcript displayed below audio player
+
+### Transcript Routing
+After each transcription, `transcript_router.py` automatically:
+1. **Registers** every transcript with compliance-inspector's document registry (source attribution)
+2. **Categorizes** content by keyword matching against ecosystem project domains
+3. **Routes** relevant transcripts to matched project outboxes via auto-agent mailbox API (`POST /api/mailbox/receive`)
 
 ## Future Roadmap
 1. **Real-time WebSocket streaming** — Vosk server mode for live audio transcription

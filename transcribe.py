@@ -24,6 +24,7 @@ from dotenv import load_dotenv
 from vosk import Model, KaldiRecognizer
 
 from model_manager import get_model_path, get_active_model_id, verify_model
+from transcript_router import route_transcript
 
 load_dotenv()
 
@@ -146,6 +147,13 @@ def process_entries(supabase, entries, model, model_id):
             "metadata": metadata,
             "status": "transcribed",
         }).eq("id", entry_id).execute()
+
+        # Route transcript to ecosystem
+        routing = route_transcript(entry_id, site, transcript, result["confidence"], model_id)
+        if routing["registered"]:
+            print("    Registered with compliance-inspector")
+        if routing["routed_to"]:
+            print(f"    Routed to: {', '.join(routing['routed_to'])}")
 
         success += 1
         print("    Saved.")
