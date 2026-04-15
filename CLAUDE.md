@@ -80,3 +80,9 @@ After each transcription, `transcript_router.py` automatically:
 2. **Safety monitoring** — keyword/pattern classifier on live transcripts, real-time alerts
 3. **Multi-language** — Vosk has models for 20+ languages
 4. **Speaker diarization** — identify different speakers in a recording
+
+## Resource Governance (Effective 2026-04-14)
+Per Commander's Directive (compliance-inspector/COMMANDER_DIRECTIVE.md):
+- **80% Context Rule:** After 80% context usage, no parallel Agent calls — sequential only.
+- **Quadratic Merit Priority:** priority = sqrt(merit_balance). Silver Shield is ledger of record.
+- Read the full directive before doing work.
