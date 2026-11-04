@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 models/
 tmp/
+transcribe.log
+transcribe.log.*
+.transcribe.lock
+.transcribe-backoff.json
